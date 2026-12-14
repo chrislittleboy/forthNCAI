@@ -1,6 +1,10 @@
 ## Script to work through bits that Kate added re importance weights from svy
 ## 14-12-2026
 
+# Survey data should be kept in OneDrive for now. 
+# Asssign this:
+raw_data_location <- "SET-location-on-your-drive"
+
 # Clean survey data as downloaded from JISC (.csv). 
 source("clean_survey_data.R", echo = TRUE, max.deparse.length = Inf) # replace imp_wts_survey/svy_dat_prelim.csv if need by
   # but no new responses since I last checked (n=10)

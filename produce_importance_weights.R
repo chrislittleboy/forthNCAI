@@ -5,34 +5,50 @@
 library(tidyverse)
 library(openNCAI)
 
+# REMEMBER data should be in OneDrive for now.
+# raw_data_location <- "WHERE"
+
 # LOAD DATA
-clean_svy_dat <- file.path("imp_wts_survey", 
-                                 "imp_wts_svy_clean_2026-11-18_15:28:28")
+clean_svy_dat <- file.path(raw_data_location, 
+                           "imp_wts_svy_clean_2026-12-14_141405") # CHECK YOURS
 clean <- read_csv(clean_svy_dat)
 # View(clean)
 
 # GET WEIGHT VECTORS 
+
 # First get subsets containing only the weights in each set:
 
+# A list of other variables to keep:
+keeplist <- c("id", 
+              "sample_group", 
+              "expertise", 
+              "confid_ownopin", 
+              "confid_manyopin")
+
 # Between-group weights
-svy_between_weights <- clean |> 
-  select(matches("^g\\d_"))
-names(svy_between_weights)
+full_between_weights <- clean |> 
+  select(matches("^g\\d_") | any_of(keeplist))
+
+svy_between_weights <- full_between_weights |> 
+  select(-any_of(keeplist))
 
 # Provisioning service weights
-svy_within_prov_weights <- clean |> 
-  select(matches("^p\\d_"))
-names(svy_within_prov_weights)
+full_within_prov_weights <- clean |> 
+  select(matches("^p\\d_") | any_of(keeplist))
+svy_within_prov_weights <- full_within_prov_weights |> 
+  select(-any_of(keeplist))
 
 # Regulating and maintenance service weights
-svy_within_regu_weights <- clean |> 
-  select(matches("^r\\d_"))
-names(svy_within_regu_weights)
+full_within_regu_weights <- clean |> 
+  select(matches("^r\\d_") | any_of(keeplist))
+svy_within_regu_weights <- full_within_regu_weights |> 
+  select(-any_of(keeplist))
 
 # Provisioning service weights
-svy_within_cult_weights <- clean |> 
-  select(matches("^c\\d_"))
-names(svy_within_cult_weights)
+full_within_cult_weights <- clean |> 
+  select(matches("^c\\d_") | any_of(keeplist))
+svy_within_cult_weights <- full_within_cult_weights |> 
+  select(-any_of(keeplist))
 
 # Just for now, to try out, we could see how Scotland's NCAI changes if we 
 # used the mean of the F2O sweights.
@@ -95,4 +111,6 @@ both <- bind_rows(orig = scotncaiorig, f2o = scotncaif2o, .id = "series")
 ggplot(both, aes(x = year, y = smoothed_index, colour = series)) +
   geom_line()
 # The two versions are quite close. 
+# More stretch in our version - respondents tended to use bigger weights?
+# Reminder we should revisit the size of the constant. 
 

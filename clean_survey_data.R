@@ -12,7 +12,9 @@
 # library(dplyr)
 library(tidyverse)
 
-svy_dat <- file.path("imp_wts_survey", "svy_dat_prelim.csv")
+# raw_data_location <- SET IT
+
+svy_dat <- file.path(raw_data_location, "svy_dat_prelim.csv")
 raw <- readr::read_csv(svy_dat)
 View(raw)
 
@@ -88,7 +90,7 @@ d <- raw |>
 # View(d)         
 
 # Save a copy with a date on it
-write_csv(d, file.path("imp_wts_survey", format(Sys.time(), "imp_wts_svy_clean_%Y-%m-%d_%H:%M:%S")))
+write_csv(d, file.path(raw_data_location, format(Sys.time(), "imp_wts_svy_clean_%Y-%m-%d_%H%M%S")))
 
 # Next step: produce_importance_weights.R
 ####
