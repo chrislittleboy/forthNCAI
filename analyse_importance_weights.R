@@ -112,5 +112,8 @@ ggplot(des_within_cult$wide, aes(x = fullname)) +
         legend.position = "bottom")
 
 # Medians tend to be high than means. I think this probably suggests 
-# at least some people are cautious about downweighting any items, and 
+# at least some people are cautious about down-weighting any items, and 
 # instead tend towards leaving them at 20. 
+
+
+## SEPARATE BY SAMPLE GROUP
