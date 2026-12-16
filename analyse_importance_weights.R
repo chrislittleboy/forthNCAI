@@ -174,3 +174,16 @@ results <- Map(
                  expert_within_weights)
 )
 
+# Join together:
+both <- bind_rows(orig = results$orig, 
+                  meanf2o = results$f2o, 
+                  expert = results$expert, 
+                  .id = "series")
+
+# Plot
+ggplot(both, aes(x = year, y = smoothed_index, colour = series)) +
+  geom_line() +
+  labs(title = "Smoothed Index: Original, Mean of F2O, Highly Self-Rated Expert")
+# The expert's weights are closer to the F2O sample than the original.
+# All following mainly the same trend. There is a little bit of deviation in the 
+# last few years.
