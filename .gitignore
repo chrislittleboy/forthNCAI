@@ -1,2 +1,5 @@
 /data
 .Rproj.user/
+imp_wts_survey/
+.RData
+.Rhistory
