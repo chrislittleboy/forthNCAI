@@ -141,7 +141,10 @@ expert_within_weights <- Map(
   expert_within_weights,
   ns_within_importance_scores
 ) |>
-  setNames(names(ns_within_importance_scores))
+  setNames(names(ns_within_importance_scores))  
+
+# Between weights need to be a named list:
+expert_between_weights <- as.list(expert_between_weights)
 
 # Run the index with three sets of weights. 
 # Function to run it with varying pair of weight sets:
@@ -170,3 +173,4 @@ results <- Map(
                  f2o_mean_within,
                  expert_within_weights)
 )
+
